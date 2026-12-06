@@ -47,12 +47,13 @@ pydantic-settings>=2.14.0
 python-dotenv>=1.2.2
 httpx>=0.28.1
 aiofiles>=25.1.0
-mcp>=1.28.0
+# The transport imports FastMCP APIs removed in the MCP 2.x release.
+mcp>=1.28.0,<2
 
 # Development & Testing
 # Upper-bound softens ruff major bumps; lint rules are pinned in ruff.toml.
-ruff>=0.4.0,<0.17
+ruff>=0.4.10,<0.17
 aiosqlite>=0.19.0
 pytest>=9.1.1
-pytest-asyncio>=0.23.3
+pytest-asyncio>=0.23.8
 pytest-cov>=7.1.0
