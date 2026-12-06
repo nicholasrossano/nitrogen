@@ -1,5 +1,10 @@
 import '@testing-library/jest-dom';
 
+// Keep external analytics inert in jsdom, including its ESM-only entry point.
+jest.mock('@vercel/analytics', () => ({
+  track: jest.fn(),
+}));
+
 // Mock next/navigation
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
